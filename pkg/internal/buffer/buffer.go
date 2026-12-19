@@ -46,7 +46,7 @@ func NewBuffer(size int) *Buffer {
 // contains returns a boolean representing if given element already exists in buffer or not
 // and an int representing element position in buffer.
 func (buf *Buffer) contains(el Element) (bool, int) {
-	for i := range buf.Len {
+	for i := 0; i < buf.Len; i++ {
 		if buf.Elements[i].ID == el.ID {
 			return true, i
 		}
@@ -57,7 +57,7 @@ func (buf *Buffer) contains(el Element) (bool, int) {
 
 // elementPosition gets the element position in buffer.
 func (buf *Buffer) elementPosition(el Element) (int, error) {
-	for i := range buf.Len {
+	for i := 0; i < buf.Len; i++ {
 		if el.Timestamp.String() >= buf.Elements[i].Timestamp.String() {
 			return i, nil
 		}
@@ -121,7 +121,7 @@ func (buf *Buffer) Digest() []string {
 
 	d := make([]string, buf.Len)
 
-	for i := range buf.Len {
+	for i := 0; i < buf.Len; i++ {
 		d[i] = buf.Elements[i].ID
 	}
 
@@ -133,7 +133,7 @@ func (buf *Buffer) IncrementGossipCount() {
 	buf.Mux.Lock()
 	defer buf.Mux.Unlock()
 
-	for i := range buf.Len {
+	for i := 0; i < buf.Len; i++ {
 		if buf.Elements[i].GossipCount == math.MaxInt64 {
 			buf.Elements[i].GossipCount = int64(0)
 
@@ -152,7 +152,7 @@ func (buf *Buffer) Messages(withInternals bool) []any {
 
 	msgs := []any{}
 
-	for i := range buf.Len {
+	for i := 0; i < buf.Len; i++ {
 		if !withInternals && buf.Elements[i].Internal {
 			continue // don't add internal messages if `withInternal` param si false
 		}
@@ -180,7 +180,7 @@ func (buf *Buffer) ElementsFromIDs(digest []string) []Element {
 
 	el := []Element{}
 
-	for i := range buf.Len {
+	for i := 0; i < buf.Len; i++ {
 		if ContainsString(digest, buf.Elements[i].ID) {
 			el = append(el, buf.Elements[i])
 		}
