@@ -8,7 +8,7 @@ test: generate
 #		./...
 
 e2e-tests:
-	docker build -t bmmc-maelstrom -f Dockerfile .
+	docker build --network host -t bmmc-maelstrom -f Dockerfile .
 	docker run --rm bmmc-maelstrom
 
 fmt:
