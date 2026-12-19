@@ -71,7 +71,7 @@ func New(cfg *Config) (*BMMC, error) {
 	}
 
 	// create an instance of the protocol
-	//nolint: exhaustivestruct
+	//nolint: exhaustruct
 	b := &BMMC{
 		config:            cfg,
 		peerBuffer:        peer.NewPeerBuffer(),

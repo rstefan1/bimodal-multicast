@@ -67,8 +67,8 @@ func main() { //nolint: funlen, cyclop, gocyclo, gocognit
 	cfg := &bmmc.Config{
 		Host:       host,
 		Callbacks:  callbacks,
-		Beta:       0.25, //nolint: gomnd
-		BufferSize: 1024, //nolint: gomnd
+		Beta:       0.25, //nolint: mnd
+		BufferSize: 1024, //nolint: mnd
 		// Logger:     slog.New(slog.NewTextHandler(os.Stdout, &slog.HandlerOptions{Level: slog.LevelInfo})),
 		// RoundDuration:  time.Second * 2,
 	}
@@ -87,7 +87,7 @@ func main() { //nolint: funlen, cyclop, gocyclo, gocognit
 		return
 	}
 
-	time.Sleep(time.Millisecond * 150) //nolint: gomnd
+	time.Sleep(time.Millisecond * 150) //nolint: mnd
 
 	reader := bufio.NewReader(os.Stdin)
 
@@ -109,7 +109,7 @@ func main() { //nolint: funlen, cyclop, gocyclo, gocognit
 
 		switch args[0] {
 		case "add-peer":
-			if len(args) != 3 { //nolint: gomnd
+			if len(args) != 3 { //nolint: mnd
 				fmt.Println("Invalid command. The `add-peer` command must be in form: " +
 					"add-peer 127.100.1.4 19999")
 
@@ -130,7 +130,7 @@ func main() { //nolint: funlen, cyclop, gocyclo, gocognit
 			}
 
 		case "delete-peer":
-			if len(args) != 3 { //nolint: gomnd
+			if len(args) != 3 { //nolint: mnd
 				fmt.Println("Invalid command. The `delete-peer` command must be in form: " +
 					"delete-peer 127.100.1.4 19999")
 
@@ -151,7 +151,7 @@ func main() { //nolint: funlen, cyclop, gocyclo, gocognit
 			}
 
 		case "add-message":
-			if len(args) != 3 { //nolint: gomnd
+			if len(args) != 3 { //nolint: mnd
 				fmt.Println("Invalid command. The `add-message` command must be in form: " +
 					"add-message my-message first-callback")
 

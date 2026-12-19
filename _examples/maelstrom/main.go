@@ -37,9 +37,9 @@ func main() {
 
 	cfg := &bmmc.Config{
 		Host:          &host,
-		Beta:          0.3,                    //nolint: gomnd
-		RoundDuration: time.Millisecond * 500, //nolint: gomnd
-		BufferSize:    8192,                   //nolint: gomnd
+		Beta:          0.3,                    //nolint: mnd
+		RoundDuration: time.Millisecond * 500, //nolint: mnd
+		BufferSize:    8192,                   //nolint: mnd
 		Logger:        logger.With("component", "bmmc"),
 	}
 

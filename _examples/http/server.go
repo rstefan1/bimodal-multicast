@@ -71,7 +71,7 @@ func NewServer(b *bmmc.BMMC, addr, port string, log *slog.Logger) *Server {
 					b.SynchronizationHandler(body)
 				}
 			}),
-			ReadHeaderTimeout: 30 * time.Second, //nolint: gomnd
+			ReadHeaderTimeout: 30 * time.Second, //nolint: mnd
 		},
 	}
 }

@@ -1,7 +1,7 @@
 BINDIR ?= $(CURDIR)/bin
 
 GINKGO_VERSION = $(shell go list -f '{{ .Version }}' -m github.com/onsi/ginkgo/v2)
-GOLANGCI_LINT_VERSION=v1.52.2
+GOLANGCI_LINT_VERSION=v2.16.0
 
 test: generate
 	@$(BINDIR)/ginkgo version
@@ -44,4 +44,4 @@ lint:
 dependencies:
 	test -d $(BINDIR) || mkdir $(BINDIR)
 	GOBIN=$(BINDIR) go install github.com/onsi/ginkgo/v2/ginkgo@$(GINKGO_VERSION)
-	curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh | BINARY=golangci-lint bash -s -- -b $(BINDIR) $(GOLANGCI_LINT_VERSION)
+	curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/HEAD/install.sh | BINARY=golangci-lint bash -s -- -b $(BINDIR) $(GOLANGCI_LINT_VERSION)
