@@ -1,4 +1,4 @@
-FROM golang:1.21-bookworm
+FROM golang:1.27-bookworm
 
 RUN mkdir -p bmmc-maelstrom/bin
 
