@@ -27,7 +27,7 @@ type Peer struct {
 
 // String returns the peer as string.
 func (p Peer) String() string {
-	return p.Node.ID()
+	return p.ID()
 }
 
 // Send sends a request.

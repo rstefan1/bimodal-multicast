@@ -1,56 +1,151 @@
+version: "2"
 run:
-  tests: true 
-
-linters-settings:
-  dupl:
-    threshold: 400
-  gocyclo:
-    min-complexity: 10
-  govet:
-    check-shadowing: true
-  lll:
-    line-length: 170
-    tab-width: 4
-
+  tests: true
 linters:
-  presets:
-    - bugs
-    - unused
-    - format
-    - style
-    - complexity
-    - performance
-
-  # we should re-enable them and make lint pass
+  enable:
+    - asasalint
+    - asciicheck
+    - bidichk
+    - bodyclose
+    - canonicalheader
+    - containedctx
+    - contextcheck
+    - copyloopvar
+    - cyclop
+    - decorder
+    - dogsled
+    - dupl
+    - durationcheck
+    - err113
+    - errchkjson
+    - errname
+    - errorlint
+    - exptostd
+    - fatcontext
+    - forbidigo
+    - forcetypeassert
+    - funlen
+    - ginkgolinter
+    - gocheckcompilerdirectives
+    - gochecknoglobals
+    - gochecknoinits
+    - gochecksumtype
+    - gocognit
+    - goconst
+    - gocyclo
+    - godot
+    - goheader
+    - gomoddirectives
+    - gomodguard_v2
+    - goprintffuncname
+    - gosec
+    - gosmopolitan
+    - grouper
+    - iface
+    - importas
+    - inamedparam
+    - interfacebloat
+    - intrange
+    - ireturn
+    - lll
+    - loggercheck
+    - maintidx
+    - makezero
+    - mirror
+    - misspell
+    - mnd
+    - musttag
+    - nakedret
+    - nestif
+    - nilerr
+    - nilnesserr
+    - nilnil
+    - nlreturn
+    - noctx
+    - nolintlint
+    - nonamedreturns
+    - nosprintfhostport
+    - perfsprint
+    - prealloc
+    - predeclared
+    - promlinter
+    - protogetter
+    - reassign
+    - recvcheck
+    - revive
+    - rowserrcheck
+    - sloglint
+    - spancheck
+    - sqlclosecheck
+    - staticcheck
+    - tagalign
+    - tagliatelle
+    - testifylint
+    - tparallel
+    - unconvert
+    - unparam
+    - usestdlibvars
+    - wastedassign
+    - whitespace
+    - wrapcheck
+    - wsl_v5
+    - zerologlint
   disable:
-    - godox
-    - gci
-    - testpackage
-    - paralleltest
-    - varnamelen
-    - exhaustive
-    - exhaustivestruct
-    - exhaustruct
     - depguard
+    - exhaustive
+    - exhaustruct
     - gocritic
-
+    - godox
+    - paralleltest
+    - testpackage
+    - varnamelen
+  settings:
+    wsl_v5:
+      allow-first-in-block: true
+      allow-whole-block: false
+      branch-max-lines: 2
+    dupl:
+      threshold: 400
+    govet:
+      enable:
+        - shadow
+    gocyclo:
+      min-complexity: 10
+    lll:
+      line-length: 170
+      tab-width: 4
+  exclusions:
+    generated: lax
+    rules:
+      - linters:
+          - staticcheck
+        text: ST1000
+      - linters:
+          - revive
+        text: 'package-comments: should have a package comment'
+      - linters:
+          - revive
+        path: (.*)_test\.go
+        text: should not use dot imports
+      - linters:
+          - goconst
+        path: (.*)_test\.go
+      - path: (.+)\.go$
+        text: 'G104: Errors unhandled'
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
 issues:
   max-same-issues: 0
-  exclude-use-default: false
-  exclude:
-    # gosec G104, about unhandled errors. We do that with errcheck already
-    - "G104: Errors unhandled"
-  exclude-rules:
-    - linters:
-      # Ignore package comments (ST1000) since most of the time are irrelevant
-      - stylecheck
-      text: "ST1000"
-
-    - linters:
-      - revive
-      text: "package-comments: should have a package comment"
-
-    - linters:
-        - revive
-      text: "should not use dot imports"
-      path: '(.*)_test\.go'
+formatters:
+  enable:
+    - gofmt
+    - gofumpt
+    - goimports
+  exclusions:
+    generated: lax
+    paths:
+      - third_party$
+      - builtin$
+      - examples$

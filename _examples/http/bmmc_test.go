@@ -141,7 +141,7 @@ var _ = Describe("BMMC with HTTP Server", func() {
 				stopSrv1 = make(chan struct{})
 				stopSrv2 = make(chan struct{})
 
-				cbRegistry := fakeRegistry("my-callback", errors.New("invalid-callback")) //nolint: goerr113
+				cbRegistry := fakeRegistry("my-callback", errors.New("invalid-callback")) //nolint: err113
 
 				bmmc1 = newBMMC(host1, cbRegistry, bmmcLog)
 				bmmc2 = newBMMC(host2, cbRegistry, bmmcLog)
@@ -292,7 +292,7 @@ var _ = Describe("BMMC with HTTP Server", func() {
 		)
 
 		BeforeEach(func() {
-			for i := 0; i < nodesLen; i++ {
+			for i := range nodesLen {
 				hosts[i], err = NewPeer("localhost", suggestPort(), &http.Client{})
 				Expect(err).ToNot(HaveOccurred())
 
@@ -314,7 +314,7 @@ var _ = Describe("BMMC with HTTP Server", func() {
 		})
 
 		AfterEach(func() {
-			for i := 0; i < nodesLen; i++ {
+			for i := range nodesLen {
 				bmmcs[i].Stop()
 				close(stopSrvs[i])
 			}
@@ -333,7 +333,7 @@ var _ = Describe("BMMC with HTTP Server", func() {
 			})
 
 			It("sync all nodes with the new message", func() {
-				for i := 0; i < nodesLen; i++ {
+				for i := range nodesLen {
 					Eventually(getBufferFn(bmmcs[i]), time.Second).Should(ConsistOf(expectedBuf...))
 				}
 			})
@@ -343,11 +343,13 @@ var _ = Describe("BMMC with HTTP Server", func() {
 			var expectedBuf []any
 
 			BeforeEach(func() {
-				expectedBuf = []any{}
+				const messagesLen = 3
+
+				expectedBuf = make([]any, 0, messagesLen)
 
 				randomNode := rand.Intn(nodesLen) //nolint: gosec
 
-				for i := 0; i < 3; i++ {
+				for range messagesLen {
 					msg := fmt.Sprint("new-message-$d", rand.Int31()) //nolint: gosec
 					expectedBuf = append(expectedBuf, msg)
 
@@ -356,7 +358,7 @@ var _ = Describe("BMMC with HTTP Server", func() {
 			})
 
 			It("sync all nodes with all messages", func() {
-				for i := 0; i < nodesLen; i++ {
+				for i := range nodesLen {
 					Eventually(getBufferFn(bmmcs[i]), time.Second).Should(
 						ConsistOf(anySliceToAnyString(expectedBuf)))
 				}
@@ -367,21 +369,20 @@ var _ = Describe("BMMC with HTTP Server", func() {
 			var expectedBuf []any
 
 			BeforeEach(func() {
-				expectedBuf = []any{}
-
 				randomNodes := []int{2, 4, 6}
+
+				expectedBuf = make([]any, 0, len(randomNodes))
 
 				for _, randomNode := range randomNodes {
 					msg := fmt.Sprintf("new-message-%d", rand.Int31()) //nolint: gosec
 					expectedBuf = append(expectedBuf, msg)
 
 					Expect(bmmcs[randomNode].AddMessage(msg, bmmc.NOCALLBACK)).To(Succeed())
-
 				}
 			})
 
 			It("sync all nodes with all messages", func() {
-				for i := 0; i < nodesLen; i++ {
+				for i := range nodesLen {
 					Eventually(getBufferFn(bmmcs[i]), time.Second).Should(
 						ConsistOf(anySliceToAnyString(expectedBuf)))
 				}
