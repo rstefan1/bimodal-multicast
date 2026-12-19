@@ -16,15 +16,11 @@ limitations under the License.
 
 package buffer
 
+import "slices"
+
 // ContainsString tells whether a contains x.
 func ContainsString(a []string, x string) bool {
-	for _, n := range a {
-		if x == n {
-			return true
-		}
-	}
-
-	return false
+	return slices.Contains(a, x)
 }
 
 // MissingStrings returns the disjunction between given slices: a - b.

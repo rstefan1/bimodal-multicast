@@ -18,6 +18,7 @@ package peer
 
 import (
 	"math/rand"
+	"slices"
 	"sync"
 )
 
@@ -48,13 +49,7 @@ func (peerBuffer *Buffer) Length() int {
 // alreadyExists return true if the peer already exists in peers buffer.
 func (peerBuffer *Buffer) alreadyExists(peer string) bool {
 	// Important! Whoever calls this function must LOCK the buffer
-	for _, p := range peerBuffer.peers {
-		if p == peer {
-			return true
-		}
-	}
-
-	return false
+	return slices.Contains(peerBuffer.peers, peer)
 }
 
 // AddPeer adds a peer in peers buffer.
@@ -125,15 +120,7 @@ func (peerBuffer *Buffer) GetRandomPeers(noPeers int) []string {
 	for len(selectedPeers) < noPeers {
 		randomPeer := peerBuffer.peers[rand.Intn(len(peerBuffer.peers))] //nolint: gosec
 
-		validPeer := true
-
-		for _, selectedPeer := range selectedPeers {
-			if selectedPeer == randomPeer {
-				validPeer = false
-
-				break
-			}
-		}
+		validPeer := !slices.Contains(selectedPeers, randomPeer)
 
 		if validPeer {
 			selectedPeers = append(selectedPeers, randomPeer)
