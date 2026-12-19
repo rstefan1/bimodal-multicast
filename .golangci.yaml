@@ -2,103 +2,24 @@ version: "2"
 run:
   tests: true
 linters:
-  enable:
-    - asasalint
-    - asciicheck
-    - bidichk
-    - bodyclose
-    - canonicalheader
-    - containedctx
-    - contextcheck
-    - copyloopvar
-    - cyclop
-    - decorder
-    - dogsled
-    - dupl
-    - durationcheck
-    - err113
-    - errchkjson
-    - errname
-    - errorlint
-    - exptostd
-    - fatcontext
-    - forbidigo
-    - forcetypeassert
-    - funlen
-    - ginkgolinter
-    - gocheckcompilerdirectives
-    - gochecknoglobals
-    - gochecknoinits
-    - gochecksumtype
-    - gocognit
-    - goconst
-    - gocyclo
-    - godot
-    - goheader
-    - gomoddirectives
-    - gomodguard_v2
-    - goprintffuncname
-    - gosec
-    - gosmopolitan
-    - grouper
-    - iface
-    - importas
-    - inamedparam
-    - interfacebloat
-    - intrange
-    - ireturn
-    - lll
-    - loggercheck
-    - maintidx
-    - makezero
-    - mirror
-    - misspell
-    - mnd
-    - musttag
-    - nakedret
-    - nestif
-    - nilerr
-    - nilnesserr
-    - nilnil
-    - nlreturn
-    - noctx
-    - nolintlint
-    - nonamedreturns
-    - nosprintfhostport
-    - perfsprint
-    - prealloc
-    - predeclared
-    - promlinter
-    - protogetter
-    - reassign
-    - recvcheck
-    - revive
-    - rowserrcheck
-    - sloglint
-    - spancheck
-    - sqlclosecheck
-    - staticcheck
-    - tagalign
-    - tagliatelle
-    - testifylint
-    - tparallel
-    - unconvert
-    - unparam
-    - usestdlibvars
-    - wastedassign
-    - whitespace
-    - wrapcheck
-    - wsl_v5
-    - zerologlint
+  default: all
   disable:
-    - depguard
+    - godox
+    - testpackage
+    - paralleltest
+    - varnamelen
     - exhaustive
     - exhaustruct
+    - exhaustruct_v5
+    - depguard
     - gocritic
-    - godox
-    - paralleltest
-    - testpackage
-    - varnamelen
+    - funcorder
+    - intrange
+    - modernize
+    - noinlineerr
+    # deprecated, replaced by wsl_v5 and gomodguard_v2
+    - wsl
+    - gomodguard
   settings:
     wsl_v5:
       allow-first-in-block: true
