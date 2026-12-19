@@ -43,7 +43,7 @@ func NewServer(b *bmmc.BMMC, addr, port string, log *slog.Logger) *Server {
 				case bmmc.GossipRoute:
 					body, err := io.ReadAll(r.Body)
 					if err != nil {
-						log.Error("unable to read gossip message body", err)
+						log.Error("unable to read gossip message body", "err", err)
 
 						return
 					}
@@ -53,7 +53,7 @@ func NewServer(b *bmmc.BMMC, addr, port string, log *slog.Logger) *Server {
 				case bmmc.SolicitationRoute:
 					body, err := io.ReadAll(r.Body)
 					if err != nil {
-						log.Error("unable to read solicitation message body", err)
+						log.Error("unable to read solicitation message body", "err", err)
 
 						return
 					}
@@ -63,7 +63,7 @@ func NewServer(b *bmmc.BMMC, addr, port string, log *slog.Logger) *Server {
 				case bmmc.SynchronizationRoute:
 					body, err := io.ReadAll(r.Body)
 					if err != nil {
-						log.Error("unable to read synchronization message body", err)
+						log.Error("unable to read synchronization message body", "err", err)
 
 						return
 					}
