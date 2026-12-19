@@ -14,7 +14,6 @@ linters:
     - depguard
     - gocritic
     - funcorder
-    - modernize
     - noinlineerr
     # deprecated, replaced by wsl_v5 and gomodguard_v2
     - wsl
