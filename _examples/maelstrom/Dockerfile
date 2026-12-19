@@ -10,7 +10,7 @@ RUN set -ex && \
     apt install gnuplot --yes
 
 RUN set -ex && \
-    wget https://github.com/jepsen-io/maelstrom/releases/download/v0.2.3/maelstrom.tar.bz2 && \
+    wget https://github.com/jepsen-io/maelstrom/releases/download/v0.2.4/maelstrom.tar.bz2 && \
     tar -xf maelstrom.tar.bz2 && \
     cp -r maelstrom/ bmmc-maelstrom/bin/
 
