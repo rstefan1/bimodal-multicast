@@ -350,7 +350,7 @@ var _ = Describe("BMMC with HTTP Server", func() {
 				randomNode := rand.Intn(nodesLen) //nolint: gosec
 
 				for range messagesLen {
-					msg := fmt.Sprint("new-message-$d", rand.Int31()) //nolint: gosec
+					msg := fmt.Sprintf("new-message-%d", rand.Int31()) //nolint: gosec
 					expectedBuf = append(expectedBuf, msg)
 
 					Expect(bmmcs[randomNode].AddMessage(msg, bmmc.NOCALLBACK)).To(Succeed())
