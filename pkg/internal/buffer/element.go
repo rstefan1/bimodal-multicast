@@ -48,6 +48,7 @@ func generateIDFromMsg(s string) (string, error) {
 
 // NewElement creates new buffer element with given message and callback type.
 func NewElement(msg any, cbType string, internal bool) (Element, error) {
+	// include the type in ID, to distinguish between messages like 1 and "1"
 	id, err := generateIDFromMsg(fmt.Sprintf("%T:%#v", msg, msg))
 	if err != nil {
 		return Element{}, err
