@@ -243,6 +243,17 @@ var _ = Describe("BMMC with HTTP Server", func() {
 				close(stopSrv2)
 			})
 
+			It("sync peers", func() {
+				Expect(bmmc1.AddPeer("localhost:1")).To(Succeed())
+				Eventually(bmmc2.GetPeers).Should(ContainElement("localhost:1"))
+
+				Expect(bmmc1.RemovePeer("localhost:1")).To(Succeed())
+				Eventually(bmmc2.GetPeers).ShouldNot(ContainElement("localhost:1"))
+
+				Expect(bmmc1.AddPeer("localhost:1")).To(Succeed())
+				Eventually(bmmc2.GetPeers).Should(ContainElement("localhost:1"))
+			})
+
 			It("sync buffers", func() {
 				// Add a message in first node.
 				// Both nodes must have this message.
