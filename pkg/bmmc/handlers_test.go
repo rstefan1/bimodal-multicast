@@ -30,27 +30,41 @@ func (fakeHost) String() string { return "fake-host" }
 func (fakeHost) Send(_ []byte, _, _ string) error { return nil }
 
 var _ = Describe("SynchronizationHandler", func() {
-	It("keeps the newest change of a peer, regardless of the order of changes", func() {
-		src, err := New(&Config{Host: fakeHost{}, BufferSize: 8})
-		Expect(err).ToNot(HaveOccurred())
-
-		dst, err := New(&Config{Host: fakeHost{}, BufferSize: 8})
-		Expect(err).ToNot(HaveOccurred())
-
-		syncPeers := func() []string {
-			body, err := json.Marshal(Synchronization{Elements: src.messageBuffer.ElementsFromIDs(src.messageBuffer.Digest())})
+	// order contains the indexes of the changes: 0 is the newest one
+	DescribeTable("keeps the newest change of a peer, regardless of the order of changes",
+		func(order []int, expectedPeers []string) {
+			src, err := New(&Config{Host: fakeHost{}, BufferSize: 8})
 			Expect(err).ToNot(HaveOccurred())
 
-			dst.SynchronizationHandler(body)
+			dst, err := New(&Config{Host: fakeHost{}, BufferSize: 8})
+			Expect(err).ToNot(HaveOccurred())
 
-			return dst.GetPeers()
-		}
+			// alternate additions and removals
+			for i := range order {
+				if i%2 == 0 {
+					Expect(src.AddPeer("peer")).To(Succeed())
+				} else {
+					Expect(src.RemovePeer("peer")).To(Succeed())
+				}
+			}
 
-		Expect(src.AddPeer("peer")).To(Succeed())
-		Expect(src.RemovePeer("peer")).To(Succeed())
-		Expect(syncPeers()).To(BeEmpty())
+			changes := src.messageBuffer.ElementsFromIDs(src.messageBuffer.Digest())
+			Expect(changes).To(HaveLen(len(order)))
 
-		Expect(src.AddPeer("peer")).To(Succeed())
-		Expect(syncPeers()).To(ConsistOf("peer"))
-	})
+			// each change arrives in its own message
+			for _, i := range order {
+				body, err := json.Marshal(Synchronization{Elements: changes[i : i+1]})
+				Expect(err).ToNot(HaveOccurred())
+
+				dst.SynchronizationHandler(body)
+			}
+
+			Expect(dst.GetPeers()).To(ConsistOf(expectedPeers))
+		},
+		Entry("add, remove", []int{1, 0}, []string{}),
+		Entry("remove, late add", []int{0, 1}, []string{}),
+		Entry("add, remove, re-add", []int{2, 1, 0}, []string{"peer"}),
+		Entry("re-add, late remove, late add", []int{0, 1, 2}, []string{"peer"}),
+		Entry("add, re-add, late remove", []int{2, 0, 1}, []string{"peer"}),
+	)
 })
