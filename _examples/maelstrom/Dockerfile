@@ -14,15 +14,11 @@ RUN set -ex && \
     tar -xf maelstrom.tar.bz2 && \
     cp -r maelstrom/ bmmc-maelstrom/bin/
 
-COPY go.mod bmmc-maelstrom/
-COPY go.sum bmmc-maelstrom/
-COPY *.go bmmc-maelstrom/
+# use the library from the current working tree
+COPY go.mod go.sum src/
+COPY pkg src/pkg
+COPY _examples/maelstrom/go.mod _examples/maelstrom/go.sum _examples/maelstrom/*.go src/_examples/maelstrom/
 
-RUN set -ex && \
-    cd bmmc-maelstrom && \
-    sed -i 's/\tgithub\.com\/rstefan1\/bimodal-multicast\ v0\.0\.0$/\tgithub\.com\/rstefan1\/bimodal-multicast\ master/g' go.mod && \
-    cat go.mod && \
-    go mod tidy && \
-    go install .
+RUN cd src/_examples/maelstrom && go install .
 
 ENTRYPOINT ./bmmc-maelstrom/bin/maelstrom/maelstrom test -w broadcast --bin $GOPATH/bin/bmmc-maelstrom --node-count 25 --time-limit 20 --rate 100 --latency 100
