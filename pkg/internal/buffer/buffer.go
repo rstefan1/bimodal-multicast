@@ -109,6 +109,7 @@ func (buf *Buffer) Add(el Element) error {
 	}
 
 	buf.Elements[pos] = el
+	// when the buffer is full, the oldest element was dropped, so the length doesn't change
 	buf.Len = min(buf.Len+1, len(buf.Elements))
 
 	return nil
