@@ -115,6 +115,7 @@ func (peerBuffer *Buffer) GetRandomPeers(noPeers int) []string {
 	peerBuffer.mux.RLock()
 	defer peerBuffer.mux.RUnlock()
 
+	// don't select more peers than available, otherwise the loop below never ends
 	noPeers = min(noPeers, len(peerBuffer.peers))
 	selectedPeers := []string{}
 
