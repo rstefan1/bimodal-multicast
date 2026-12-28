@@ -34,5 +34,15 @@ var _ = Describe("Buffer interface", func() {
 			Expect(el.GossipCount).To(Equal(int64(0)))
 			Expect(el.Internal).To(BeTrue())
 		})
+
+		It("creates different IDs for messages of different types", func() {
+			intEl, err := NewElement(1, "callback type", false)
+			Expect(err).ToNot(HaveOccurred())
+
+			stringEl, err := NewElement("1", "callback type", false)
+			Expect(err).ToNot(HaveOccurred())
+
+			Expect(intEl.ID).ToNot(Equal(stringEl.ID))
+		})
 	})
 })

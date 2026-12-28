@@ -202,8 +202,8 @@ flowchart LR
 The following design decisions affect applications directly:
 
 - **Message identity.** The identifier of a message is the SHA-1 hash of its
-  textual representation. Messages with the same textual representation are
-  treated as one message.
+  Go type and value. Messages with the same type and value are treated as one
+  message.
 - **Serialisation.** Protocol messages are encoded as JSON. Payloads received
   from a peer follow Go's generic JSON decoding rules; for example, an `int` is
   received as a `float64`, and a structure as a `map[string]any`.
