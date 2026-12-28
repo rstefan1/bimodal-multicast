@@ -110,7 +110,7 @@ func (buf *Buffer) Add(el Element) error {
 	}
 
 	buf.Elements[pos] = el
-	buf.Len++
+	buf.Len = min(buf.Len+1, len(buf.Elements))
 
 	return nil
 }
