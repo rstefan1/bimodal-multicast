@@ -347,6 +347,7 @@ var _ = Describe("Buffer interface", func() {
 				Expect(buf.Add(newEl)).To(Succeed())
 
 				Expect(buf.Elements).To(Equal(expectedElements))
+				Expect(buf.Len).To(Equal(len(buf.Elements)))
 			})
 		})
 
