@@ -3,7 +3,7 @@ module bmmc-http
 go 1.27.5
 
 require (
-	github.com/onsi/ginkgo/v2 v2.39.0
+	github.com/onsi/ginkgo/v2 v2.40.2
 	github.com/onsi/gomega v1.47.4
 	github.com/rstefan1/bimodal-multicast v0.0.0
 )
