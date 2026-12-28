@@ -20,6 +20,7 @@ import (
 	"fmt"
 	"log/slog"
 	"maps"
+	"sync"
 
 	"github.com/rstefan1/bimodal-multicast/pkg/internal/buffer"
 	"github.com/rstefan1/bimodal-multicast/pkg/internal/callback"
@@ -50,6 +51,8 @@ type BMMC struct {
 	callbacksRegistry *callback.Registry
 	// stop channel
 	stop chan struct{}
+	// serializes peer changes
+	peerMux sync.Mutex
 }
 
 // New creates a new instance for the protocol.
@@ -144,6 +147,8 @@ func (b *BMMC) AddPeer(p string) error {
 		return fmt.Errorf(addPeerErrFmt, p, err)
 	}
 
+	b.runCallbacks(msg)
+
 	return nil
 }
 
@@ -159,6 +164,8 @@ func (b *BMMC) RemovePeer(p string) error {
 	if err := b.messageBuffer.Add(msg); err != nil {
 		return fmt.Errorf(removePeerErrFmt, p, err)
 	}
+
+	b.runCallbacks(msg)
 
 	return nil
 }
@@ -187,6 +194,14 @@ func (b *BMMC) runCallbacks(el buffer.Element) {
 
 	if el.CallbackType == callback.ADDPEER || el.CallbackType == callback.REMOVEPEER {
 		// internal callback
+		b.peerMux.Lock()
+		defer b.peerMux.Unlock()
+
+		// changes may arrive in any order, so ignore those older than the last change of the same peer
+		if b.messageBuffer.HasNewer(el) {
+			return
+		}
+
 		callbackData = callback.PeerCallbackData{
 			Element: el,
 			Buffer:  b.peerBuffer,

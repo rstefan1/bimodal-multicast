@@ -30,7 +30,7 @@ func (fakeHost) String() string { return "fake-host" }
 func (fakeHost) Send(_ []byte, _, _ string) error { return nil }
 
 var _ = Describe("SynchronizationHandler", func() {
-	It("applies peer changes in chronological order", func() {
+	It("keeps the newest change of a peer, regardless of the order of changes", func() {
 		src, err := New(&Config{Host: fakeHost{}, BufferSize: 8})
 		Expect(err).ToNot(HaveOccurred())
 

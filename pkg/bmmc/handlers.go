@@ -17,8 +17,6 @@ limitations under the License.
 package bmmc
 
 import (
-	"slices"
-
 	"github.com/rstefan1/bimodal-multicast/pkg/internal/buffer"
 )
 
@@ -80,8 +78,7 @@ func (b *BMMC) SynchronizationHandler(body []byte) {
 		return
 	}
 
-	// elements are sorted from newest to oldest, but must be applied in chronological order
-	for _, m := range slices.Backward(rcvElements) {
+	for _, m := range rcvElements {
 		err = b.messageBuffer.Add(m)
 		if err != nil {
 			b.config.Logger.Error("failed to sync buffer with message", "err", err, "msg", m.Msg)
