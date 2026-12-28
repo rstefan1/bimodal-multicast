@@ -150,6 +150,15 @@ var _ = Describe("HTTP Peer Buffer Interface", func() {
 		})
 	})
 
+	When("GetRandomPeers() func is called", func() {
+		It("returns all peers if more peers than available are requested", func() {
+			pBuf := NewPeerBuffer()
+			Expect(pBuf.AddPeer("localhost/10000")).To(BeTrue())
+
+			Expect(pBuf.GetRandomPeers(2)).To(ConsistOf("localhost/10000"))
+		})
+	})
+
 	When("RemovePeer() func is called", func() {
 		It("remove peer if it is the first element of buffer", func() {
 			pBuf := &Buffer{
