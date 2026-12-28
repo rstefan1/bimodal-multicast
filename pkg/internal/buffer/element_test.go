@@ -35,14 +35,23 @@ var _ = Describe("Buffer interface", func() {
 			Expect(el.Internal).To(BeTrue())
 		})
 
-		It("creates different IDs for messages of different types", func() {
-			intEl, err := NewElement(1, "callback type", false)
-			Expect(err).ToNot(HaveOccurred())
+		DescribeTable("creates different IDs for different messages",
+			func(msg1, msg2 any) {
+				el1, err := NewElement(msg1, "callback type", false)
+				Expect(err).ToNot(HaveOccurred())
 
-			stringEl, err := NewElement("1", "callback type", false)
-			Expect(err).ToNot(HaveOccurred())
+				sameEl1, err := NewElement(msg1, "callback type", false)
+				Expect(err).ToNot(HaveOccurred())
 
-			Expect(intEl.ID).ToNot(Equal(stringEl.ID))
-		})
+				el2, err := NewElement(msg2, "callback type", false)
+				Expect(err).ToNot(HaveOccurred())
+
+				Expect(sameEl1.ID).To(Equal(el1.ID))
+				Expect(el2.ID).ToNot(Equal(el1.ID))
+			},
+			Entry("different values", "1", "2"),
+			Entry("different types", 1, "1"),
+			Entry("different types of nested values", []any{1}, []any{"1"}),
+		)
 	})
 })
