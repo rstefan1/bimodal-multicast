@@ -320,6 +320,20 @@ var _ = Describe("Buffer interface", func() {
 				Expect(buf.Elements).To(Equal(expectedElements))
 			})
 
+			It("keeps only the newest elements after exceeding the capacity", func() {
+				buf = NewBuffer(2)
+
+				for i := range 5 {
+					el, err := NewElement(i, "", false)
+					Expect(err).ToNot(HaveOccurred())
+					Expect(buf.Add(el)).To(Succeed())
+				}
+
+				Expect(buf.Length()).To(Equal(2))
+				Expect(buf.Digest()).To(HaveLen(2))
+				Expect(buf.Messages(false)).To(Equal([]any{4, 3}))
+			})
+
 			It("adds the new element at the end of the buffer", func() {
 				newEl := Element{
 					Timestamp: time.Date(2020, time.October, 29, 0, 0, 0, 0, time.UTC),
