@@ -53,6 +53,11 @@ func NewElement(msg any, cbType string, internal bool) (Element, error) {
 		return Element{}, err
 	}
 
+	if internal {
+		// adding, removing and re-adding the same peer are distinct events
+		id = fmt.Sprintf("%s-%s-%d", id, cbType, time.Now().UnixNano())
+	}
+
 	return Element{
 		ID:           id,
 		Timestamp:    time.Now(),
