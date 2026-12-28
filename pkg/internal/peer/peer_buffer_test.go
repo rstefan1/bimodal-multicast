@@ -155,7 +155,15 @@ var _ = Describe("HTTP Peer Buffer Interface", func() {
 			pBuf := NewPeerBuffer()
 			Expect(pBuf.AddPeer("localhost/10000")).To(BeTrue())
 
-			Expect(pBuf.GetRandomPeers(2)).To(ConsistOf("localhost/10000"))
+			// run in background, to fail instead of blocking the suite
+			selectedPeers := make(chan []string, 1)
+			go func() { selectedPeers <- pBuf.GetRandomPeers(2) }()
+
+			Eventually(selectedPeers).Should(Receive(ConsistOf("localhost/10000")))
+		})
+
+		It("returns no peers if buffer is empty", func() {
+			Expect(NewPeerBuffer().GetRandomPeers(1)).To(BeEmpty())
 		})
 	})
 
