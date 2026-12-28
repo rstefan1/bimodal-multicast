@@ -19,6 +19,7 @@ package buffer
 import (
 	"errors"
 	"math"
+	"reflect"
 	"sync"
 )
 
@@ -187,4 +188,18 @@ func (buf *Buffer) ElementsFromIDs(digest []string) []Element {
 	}
 
 	return el
+}
+
+// HasNewer tells whether buffer has a newer internal element with the same message.
+func (buf *Buffer) HasNewer(el Element) bool {
+	buf.Mux.RLock()
+	defer buf.Mux.RUnlock()
+
+	for _, e := range buf.Elements[:buf.Len] {
+		if e.Internal && e.Timestamp.After(el.Timestamp) && reflect.DeepEqual(e.Msg, el.Msg) {
+			return true
+		}
+	}
+
+	return false
 }
